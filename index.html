@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imperial Chinese &amp; Sushi | Bryan, TX</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Imperial Chinese &amp; Sushi in Bryan, TX. Chinese and sushi meals together in Aggieland. 980 N Earl Rudder Fwy. Call (979) 731-8899.">
+<style>
+@font-face { font-family: "Cormorant Garamond"; src: url("fonts/CormorantGaramond-VariableFont_wght.ttf") format("truetype"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("fonts/CormorantGaramond-Italic-VariableFont_wght.ttf") format("truetype"); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Noto Sans"; src: url("fonts/NotoSans-VariableFont_wdth,wght.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+:root {
+  --lacquer: #0E0B0A;
+  --lacquer-2: #17110F;
+  --panel: #1E1513;
+  --red: #8E1B22;
+  --red-deep: #5A0F14;
+  --gold: #C9A86A;
+  --gold-soft: #E2CC9E;
+  --ivory: #F3EBDD;
+  --ivory-muted: #C9BBA8;
+  --paper: #F7F1E6;
+  --ink: #1C1412;
+  --muted: #5E5147;
+  --line: rgba(201, 166, 106, 0.45);
+  --line-soft: rgba(201, 166, 106, 0.22);
+  --display: "Cormorant Garamond", "Times New Roman", serif;
+  --body: "Noto Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--lacquer); color: var(--ivory); font-family: var(--body); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: var(--gold-soft); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--gold); color: var(--lacquer); padding: 8px 14px; z-index: 100; }
+.skip:focus { left: 8px; top: 8px; }
+
+/* Header: symmetrical, wordmark centered */
+.header { position: sticky; top: 0; z-index: 50; background: rgba(14,11,10,0.96); border-bottom: 1px solid var(--line); }
+.header-in { max-width: 1280px; margin: 0 auto; height: 68px; padding: 0 16px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.nav { display: none; }
+.brand { text-align: center; text-decoration: none; color: var(--ivory); line-height: 1; grid-column: 2; }
+.brand .zh { display: block; font-family: var(--display); font-size: 12px; letter-spacing: 0.5em; color: var(--gold); margin-bottom: 3px; padding-left: 0.5em; }
+.brand .name { display: block; font-family: var(--display); font-weight: 600; font-size: 28px; letter-spacing: 0.04em; }
+.brand .sub { display: block; font-family: var(--body); font-size: 9.5px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); margin-top: 4px; padding-left: 0.34em; }
+.call-mini { justify-self: end; grid-column: 3; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--gold); color: var(--gold-soft); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.call-mini svg { width: 16px; height: 16px; }
+.call-mobile { grid-column: 3; }
+
+/* Ornament */
+.orn { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 18px auto; width: min(280px, 70%); }
+.orn span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.orn span:last-child { background: linear-gradient(90deg, var(--gold), transparent); }
+.orn i { width: 8px; height: 8px; border: 1px solid var(--gold); transform: rotate(45deg); position: relative; }
+.orn i::after { content: ""; position: absolute; inset: 2px; background: var(--red); }
+
+/* Hero */
+.hero { position: relative; min-height: 640px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; background: #1a0607; }
+.hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(20,6,7,0.62) 0%, rgba(14,11,10,0.66) 50%, rgba(14,11,10,0.9) 100%), linear-gradient(180deg, rgba(70,8,10,0.25), rgba(14,11,10,0.45)); }
+.hero-in { position: relative; z-index: 2; padding: 72px 24px 80px; max-width: 820px; }
+.eyebrow { font-size: 12px; letter-spacing: 0.36em; text-transform: uppercase; color: var(--gold); margin: 0; padding-left: 0.36em; }
+.hero h1, .hero .lede { text-shadow: 0 2px 18px rgba(0,0,0,0.75); }
+.hero h1 { font-family: var(--display); font-weight: 500; font-size: 76px; line-height: 0.95; margin: 14px 0 0; letter-spacing: 0.01em; }
+.hero h1 em { display: block; font-style: italic; font-weight: 500; font-size: 34px; color: var(--gold-soft); margin-top: 10px; letter-spacing: 0.02em; }
+.hero .lede { font-family: var(--display); font-style: italic; font-size: 22px; line-height: 1.4; color: var(--ivory); margin: 6px auto 0; max-width: 560px; }
+.actions { display: flex; flex-direction: column; gap: 12px; align-items: center; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 30px; text-decoration: none; font-family: var(--body); font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; border: 1px solid transparent; width: 100%; max-width: 320px; }
+.btn-primary { background: var(--red); color: #fff; border-color: var(--red); box-shadow: inset 0 0 0 1px rgba(201,166,106,0.55); }
+.btn-ghost { background: transparent; color: var(--ivory); border-color: var(--gold); }
+.btn svg { width: 17px; height: 17px; }
+.hero-meta { margin: 28px 0 0; font-size: 13px; letter-spacing: 0.08em; color: var(--ivory-muted); }
+.hero-meta strong { color: var(--gold-soft); font-weight: 600; }
+
+/* Sections */
+.section { padding: 64px 20px; }
+.wrap { max-width: 1160px; margin: 0 auto; }
+.center { text-align: center; }
+.kicker { font-size: 12px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); margin: 0; padding-left: 0.34em; }
+h2 { font-family: var(--display); font-weight: 500; font-size: 42px; line-height: 1.05; margin: 10px 0 0; }
+h2 em { font-style: italic; color: var(--gold-soft); }
+
+/* Info band */
+.info { background: var(--lacquer-2); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); padding: 40px 20px; }
+.info-grid { max-width: 1100px; margin: 0 auto; display: grid; gap: 0; }
+.info-cell { text-align: center; padding: 22px 16px; border-bottom: 1px solid var(--line-soft); }
+.info-cell:last-child { border-bottom: 0; }
+.info-cell h3 { font-family: var(--body); font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; padding-left: 0.32em; font-weight: 600; }
+.info-cell p { margin: 0; font-family: var(--display); font-size: 24px; line-height: 1.3; }
+.info-cell a { color: var(--ivory); text-decoration: none; }
+.info-cell .small { font-family: var(--body); font-size: 14px; color: var(--ivory-muted); margin-top: 4px; }
+.info-cell .small a { color: var(--gold-soft); text-decoration: underline; text-underline-offset: 3px; }
+
+/* About */
+.about { background: var(--lacquer); }
+.about-grid { display: grid; gap: 36px; justify-items: center; }
+.about-copy { text-align: center; max-width: 640px; }
+.about-copy p { color: var(--ivory-muted); font-size: 16px; }
+.about-copy .quote { font-family: var(--display); font-style: italic; font-size: 28px; line-height: 1.3; color: var(--ivory); margin: 18px 0; }
+.frame { position: relative; padding: 10px; border: 1px solid var(--line); width: 100%; max-width: 520px; }
+.frame::before { content: ""; position: absolute; inset: 5px; border: 1px solid var(--line-soft); pointer-events: none; }
+.frame img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.facts { display: flex; justify-content: center; gap: 0; margin-top: 26px; }
+.fact { padding: 0 22px; border-right: 1px solid var(--line); }
+.fact:last-child { border-right: 0; }
+.fact b { display: block; font-family: var(--display); font-weight: 500; font-size: 30px; color: var(--gold-soft); line-height: 1; }
+.fact span { display: block; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ivory-muted); margin-top: 6px; }
+
+/* Favorites */
+.favs { background: var(--red-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.favs .kicker { color: var(--gold-soft); }
+.fav-list { list-style: none; padding: 0; margin: 34px auto 0; max-width: 980px; display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid rgba(226,204,158,0.35); }
+.fav-list li { font-family: var(--display); font-size: 21px; line-height: 1.25; padding: 14px 10px; text-align: center; border-bottom: 1px solid rgba(226,204,158,0.35); }
+.fav-list li:nth-child(odd) { border-right: 1px solid rgba(226,204,158,0.35); }
+.fav-note { margin: 22px 0 0; font-size: 13px; color: var(--ivory); opacity: 0.9; }
+
+/* Gallery strip */
+.gallery { padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--gold); border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); }
+.gallery figure { margin: 0; position: relative; background: var(--lacquer); }
+.gallery img { width: 100%; height: 180px; object-fit: cover; }
+.gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 8px 8px; text-align: center; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ivory); background: linear-gradient(transparent, rgba(14,11,10,0.85)); }
+
+/* Menu */
+.menu { background: var(--paper); color: var(--ink); }
+.menu .kicker { color: var(--red); }
+.menu h2 { color: var(--ink); }
+.menu h2 em { color: var(--red); }
+.menu .orn span { background: linear-gradient(90deg, transparent, #9C7A3E); }
+.menu .orn span:last-child { background: linear-gradient(90deg, #9C7A3E, transparent); }
+.menu .orn i { border-color: #9C7A3E; }
+.menu-intro { max-width: 620px; margin: 14px auto 0; color: var(--muted); font-size: 15px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; max-width: 560px; margin: 30px auto 8px; border: 1px solid var(--ink); }
+.tab { display: flex; align-items: center; justify-content: center; min-height: 54px; text-decoration: none; font-family: var(--display); font-size: 24px; color: var(--ink); background: transparent; border-right: 1px solid var(--ink); }
+.tab:last-child { border-right: 0; }
+.tab[aria-selected="true"], .tab.is-active { background: var(--red); color: #fff; }
+.menu-part { padding-top: 28px; }
+.part-head { text-align: center; margin: 18px 0 8px; }
+.part-head .zh { font-family: var(--display); color: var(--red); letter-spacing: 0.4em; font-size: 15px; padding-left: 0.4em; }
+.part-head h3.part-title { font-family: var(--display); font-weight: 500; font-size: 38px; margin: 2px 0 0; }
+.menu-cols { display: block; }
+.mgroup { break-inside: avoid; padding: 18px 0 10px; }
+.mgroup h3 { font-family: var(--display); font-weight: 600; font-size: 28px; text-align: center; margin: 0; color: var(--red-deep); letter-spacing: 0.02em; }
+.mgroup h3::after { content: ""; display: block; width: 46px; height: 1px; background: #9C7A3E; margin: 8px auto 0; }
+.note { text-align: center; font-size: 13.5px; color: var(--muted); font-style: italic; font-family: var(--display); margin: 8px auto 0; max-width: 460px; line-height: 1.4; }
+.items { list-style: none; margin: 12px 0 0; padding: 0; }
+.item { padding: 9px 0; border-bottom: 1px solid rgba(28,20,18,0.08); }
+.row { display: flex; align-items: baseline; gap: 8px; }
+.name { font-weight: 500; font-size: 15.5px; }
+.leader { flex: 1; border-bottom: 1px dotted rgba(90,15,20,0.45); transform: translateY(-4px); min-width: 16px; }
+.price { font-family: var(--display); font-weight: 600; font-size: 19px; color: var(--red-deep); white-space: nowrap; }
+.desc { margin: 2px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); padding-right: 56px; }
+.menu-foot { text-align: center; margin-top: 36px; font-size: 13.5px; color: var(--muted); }
+.menu-foot a { color: var(--red); }
+
+/* Drinks */
+.drinks { background: var(--lacquer-2); }
+.drink-grid { display: grid; gap: 28px; margin-top: 36px; }
+.drink-card { border: 1px solid var(--line); padding: 26px 22px 22px; text-align: center; background: var(--panel); }
+.drink-card h3 { font-family: var(--display); font-weight: 500; font-size: 30px; margin: 0 0 6px; color: var(--gold-soft); }
+.drink-card ul { list-style: none; padding: 0; margin: 12px 0 0; }
+.drink-card li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line-soft); font-size: 15px; text-align: left; }
+.drink-card li span:last-child { color: var(--gold-soft); font-family: var(--display); font-size: 18px; white-space: nowrap; }
+.drink-card .sub { font-size: 13px; color: var(--ivory-muted); margin: 0; }
+.bar-note { text-align: center; color: var(--ivory-muted); font-size: 13.5px; margin: 26px auto 0; max-width: 640px; }
+.bar-note a { color: var(--gold-soft); }
+
+/* Visit */
+.visit-grid { display: grid; gap: 32px; margin-top: 36px; }
+.visit-card { border: 1px solid var(--line); padding: 30px 22px; text-align: center; }
+.visit-card h3 { font-family: var(--display); font-weight: 500; font-size: 30px; margin: 0 0 12px; }
+.hours { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.hours th, .hours td { padding: 10px 4px; border-bottom: 1px solid var(--line-soft); font-weight: 400; font-size: 15.5px; }
+.hours th { text-align: left; color: var(--ivory); }
+.hours td { text-align: right; color: var(--gold-soft); font-variant-numeric: tabular-nums; }
+.hours tr.today th, .hours tr.today td { color: var(--ivory); background: rgba(142,27,34,0.45); }
+.hours-note { font-size: 13.5px; color: var(--ivory-muted); margin: 14px 0 0; }
+.addr { font-family: var(--display); font-size: 26px; line-height: 1.3; margin: 0; }
+.visit-card .phone { font-family: var(--display); font-size: 30px; margin: 8px 0 0; }
+.visit-card .phone a { color: var(--ivory); text-decoration: none; }
+.visit-actions { display: flex; flex-direction: column; gap: 12px; align-items: center; margin-top: 22px; }
+.map { margin: 0; border: 1px solid var(--line); padding: 8px; }
+.map img { width: 100%; height: 300px; object-fit: cover; }
+.mapframe { display: block; width: 100%; height: 300px; border: 0; background: #1a1210; }
+.map figcaption { font-size: 12px; color: var(--ivory-muted); text-align: center; padding: 8px 4px 2px; }
+.pickup { margin-top: 28px; text-align: center; color: var(--ivory-muted); font-size: 14.5px; max-width: 680px; margin-left: auto; margin-right: auto; }
+
+/* Footer */
+.footer { background: #080605; border-top: 1px solid var(--line); padding: 48px 20px 96px; text-align: center; }
+.footer .name { font-family: var(--display); font-size: 34px; margin: 0; }
+.footer p { color: var(--ivory-muted); font-size: 14px; margin: 6px 0; }
+.footer a { color: var(--gold-soft); }
+.social { display: flex; justify-content: center; gap: 22px; margin-top: 16px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; }
+.social a { text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.fine { margin-top: 22px !important; font-size: 12px !important; }
+
+/* Mobile call bar */
+.callbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(8,6,5,0.96); border-top: 1px solid var(--line); }
+.callbar a { min-height: 48px; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.callbar .c1 { background: var(--red); color: #fff; box-shadow: inset 0 0 0 1px rgba(201,166,106,0.55); }
+.callbar .c2 { border: 1px solid var(--gold); color: var(--gold-soft); }
+
+@media (min-width: 768px) {
+  .actions { flex-direction: row; justify-content: center; }
+  .btn { width: auto; }
+  .info-grid { grid-template-columns: repeat(3, 1fr); }
+  .info-cell { border-bottom: 0; border-right: 1px solid var(--line-soft); }
+  .info-cell:last-child { border-right: 0; }
+  .menu-cols { column-count: 2; column-gap: 64px; }
+  .drink-grid { grid-template-columns: repeat(3, 1fr); }
+  .gallery { grid-template-columns: repeat(4, 1fr); }
+  .gallery img { height: 260px; }
+  .visit-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+  .fav-list { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  body { font-size: 17px; }
+  .header-in { height: 96px; grid-template-columns: 1fr auto 1fr; }
+  .call-mobile { display: none; }
+  .nav { display: flex; gap: 34px; }
+  .nav a { color: var(--ivory); text-decoration: none; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; }
+  .nav a:hover { color: var(--gold-soft); }
+  .nav-left { justify-content: flex-end; }
+  .nav-right { justify-content: flex-start; align-items: center; }
+  .call-mini { margin-left: 28px; }
+  .brand .name { font-size: 34px; }
+  .hero { min-height: 760px; }
+  .hero h1 { font-size: 128px; }
+  .hero h1 em { font-size: 48px; }
+  .hero .lede { font-size: 28px; }
+  .section { padding: 104px 40px; }
+  h2 { font-size: 60px; }
+  .about-grid { grid-template-columns: 1fr 1fr; align-items: center; gap: 72px; }
+  .about-copy { text-align: center; }
+  .fav-list li { font-size: 26px; padding: 18px 12px; }
+  .map img { height: 380px; }
+  .mapframe { height: 380px; }
+  .callbar { display: none; }
+  .footer { padding-bottom: 56px; }
+  .visit-actions { flex-direction: row; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="header-in">
+    <nav class="nav nav-left" aria-label="Primary left">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="brand" href="#top" aria-label="Imperial Chinese and Sushi, home">
+      <span class="zh" aria-hidden="true">帝國</span>
+      <span class="name">Imperial</span>
+      <span class="sub">Chinese &amp; Sushi</span>
+    </a>
+    <nav class="nav nav-right" aria-label="Primary right">
+      <a href="#drinks">Drinks</a>
+      <a href="#visit">Visit</a>
+      <a class="call-mini" href="tel:+19797318899">Call</a>
+    </nav>
+    <a class="call-mini call-mobile" href="tel:+19797318899" aria-label="Call Imperial Chinese and Sushi at (979) 731-8899">Call</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <img class="bg" src="assets/am-roll.jpg" alt="" width="700" height="467">
+  <div class="hero-in">
+    <p class="eyebrow">Bryan, Texas · Since 2014</p>
+    <h1 id="hero-title">Imperial<em>Chinese &amp; Sushi</em></h1>
+    <div class="orn" aria-hidden="true"><span></span><i></i><span></span></div>
+    <p class="lede">We offer your favorite Chinese &amp; Sushi meals together in Aggieland.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="tel:+19797318899">Call (979) 731-8899</a>
+      <a class="btn btn-ghost" href="#menu">View the Menu</a>
+    </div>
+    <p class="hero-meta">Open daily from <strong>11:00 AM</strong> · 980 N Earl Rudder Fwy</p>
+  </div>
+</section>
+
+<section class="info" aria-label="Hours, phone and location">
+  <div class="info-grid">
+    <div class="info-cell">
+      <h3>Hours</h3>
+      <p>Sun – Thu · 11 AM – 9:30 PM</p>
+      <p>Fri – Sat · 11 AM – 10 PM</p>
+      <p class="small">Lunch served until 3 PM daily</p>
+    </div>
+    <div class="info-cell">
+      <h3>Call</h3>
+      <p><a href="tel:+19797318899">(979) 731-8899</a></p>
+      <p class="small">Tap to call for orders</p>
+    </div>
+    <div class="info-cell">
+      <h3>Find Us</h3>
+      <p>980 N Earl Rudder Fwy</p>
+      <p class="small">Bryan, TX 77802 · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Imperial+Chinese+%26+Sushi%2C+980+N+Earl+Rudder+Fwy%2C+Bryan%2C+TX+77802">Directions</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="wrap about-grid">
+    <div class="frame">
+      <img src="assets/sushi-boat.jpg" alt="Sushi boat with nigiri, rolls, sashimi and orchid garnish" width="600" height="400">
+    </div>
+    <div class="about-copy">
+      <p class="kicker">About Us</p>
+      <h2>A place for <em>Asian food</em></h2>
+      <div class="orn" aria-hidden="true"><span></span><i></i><span></span></div>
+      <p class="quote">“Good food, good drink, and good service.”</p>
+      <p>Imperial Chinese &amp; Sushi is a place for Asian food. Good food, good drink, and good service. We proudly serve Bryan/College Station since 2014.</p>
+      <p>Each sushi is handmade at the crack of dawn, bring out smells and flavors that beckon the whole block. Stop by anytime and experience at its finest.</p>
+      <div class="facts">
+        <div class="fact"><b>2014</b><span>Serving BCS</span></div>
+        <div class="fact"><b>Daily</b><span>From 11 AM</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section favs" aria-labelledby="fav-title">
+  <div class="wrap center">
+    <p class="kicker">From Our Kitchen</p>
+    <h2 id="fav-title">Favorites</h2>
+    <div class="orn" aria-hidden="true"><span></span><i></i><span></span></div>
+    <ul class="fav-list">
+      <li>General Tso’s Chicken</li>
+      <li>Bryan Roll</li>
+      <li>Volcano Shrimp</li>
+      <li>Shaggy Dog Roll</li>
+      <li>China Town Stir Fry</li>
+      <li>College Station Roll</li>
+      <li>Orange Beef</li>
+      <li>A&amp;M Roll</li>
+      <li>Volcano Chicken</li>
+      <li>Chicken Breast Teriyaki</li>
+      <li>Sweet &amp; Sour Chicken</li>
+      <li>New York Strip Hibachi</li>
+      <li>Hibachi Fried Rice</li>
+      <li>California Cut Rolls</li>
+    </ul>
+    <p class="fav-note">The dishes listed under Favorites on our online menu.</p>
+  </div>
+</section>
+
+<div class="gallery" aria-label="Photos from Imperial Chinese &amp; Sushi">
+  <figure><img src="assets/sushi-roll-board.jpg" alt="Sushi rolls on a wooden board with ginger and wasabi" width="1080" height="1080"><figcaption>Sushi</figcaption></figure>
+  <figure><img src="assets/sushi-rolls-platter.jpg" alt="Sushi rolls arranged on a long plate" width="749" height="500"><figcaption>Rolls</figcaption></figure>
+  <figure><img src="assets/bento-box.jpg" alt="Bento box with rice, steak, salad and sushi" width="1280" height="853"><figcaption>Bento</figcaption></figure>
+  <figure><img src="assets/hibachi-flame.jpg" alt="Flame rising from the hibachi grill" width="640" height="427"><figcaption>Hibachi</figcaption></figure>
+</div>
+
+<section class="section menu" id="menu" aria-labelledby="menu-title">
+  <div class="wrap">
+    <div class="center">
+      <p class="kicker">The Menu</p>
+      <h2 id="menu-title">Chinese <em>&amp;</em> Sushi</h2>
+      <div class="orn" aria-hidden="true"><span></span><i></i><span></span></div>
+      <p class="menu-intro">Prices and descriptions are from our online ordering menu. Please call to confirm current prices and availability.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Menu sections">
+      <a class="tab is-active" role="tab" id="tab-chinese" aria-controls="panel-chinese" aria-selected="true" href="#panel-chinese">Chinese</a>
+      <a class="tab" role="tab" id="tab-sushi" aria-controls="panel-sushi" aria-selected="false" href="#panel-sushi">Sushi &amp; Japanese</a>
+    </div>
+
+    <div class="menu-part" role="tabpanel" id="panel-chinese" aria-labelledby="tab-chinese">
+      <div class="part-head"><div class="zh" aria-hidden="true">中餐</div><h3 class="part-title">Chinese Cuisine</h3></div>
+      <div class="menu-cols">
+<section class="mgroup"><h3>Appetizers</h3><ul class="items"><li class="item"><div class="row"><span class="name">2 Pcs Egg Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$4.99</span></div></li><li class="item"><div class="row"><span class="name">Shrimp Roll (2 Pcs)</span><span class="leader" aria-hidden="true"></span><span class="price">$5.99</span></div></li><li class="item"><div class="row"><span class="name">Crab Rangoon (Crab Puffs)</span><span class="leader" aria-hidden="true"></span><span class="price">$7.99</span></div></li><li class="item"><div class="row"><span class="name">Pot Stickers (Pork)</span><span class="leader" aria-hidden="true"></span><span class="price">$7.99</span></div></li><li class="item"><div class="row"><span class="name">Boiled Dumplings (Pork)</span><span class="leader" aria-hidden="true"></span><span class="price">$7.99</span></div></li><li class="item"><div class="row"><span class="name">Shumai</span><span class="leader" aria-hidden="true"></span><span class="price">$8.00</span></div><p class="desc">Steamed Japanese Shrimp Dumplings</p></li><li class="item"><div class="row"><span class="name">Gyoza</span><span class="leader" aria-hidden="true"></span><span class="price">$8.00</span></div><p class="desc">Japanese Chicken Dumplings</p></li><li class="item"><div class="row"><span class="name">Edamame</span><span class="leader" aria-hidden="true"></span><span class="price">$6.00</span></div><p class="desc">Steamed Japanese Soy Beans</p></li><li class="item"><div class="row"><span class="name">Spicy Edamame</span><span class="leader" aria-hidden="true"></span><span class="price">$6.00</span></div><p class="desc">Seasoned Japanese Soy Beans</p></li><li class="item"><div class="row"><span class="name">Fried Calamari</span><span class="leader" aria-hidden="true"></span><span class="price">$9.99</span></div><p class="desc">Eel Sauce, Spicy Mayo, Scallion</p></li><li class="item"><div class="row"><span class="name">Dynamite Shrimp</span><span class="leader" aria-hidden="true"></span><span class="price">$10.99</span></div><p class="desc">Battered, Tossed in a Light, Spicy Sriracha Aioli</p></li><li class="item"><div class="row"><span class="name">Imperial Sampler</span><span class="leader" aria-hidden="true"></span><span class="price">$15.99</span></div><p class="desc">2 Egg Rolls, 2 Shrimp Rolls, 2 Crab Rangoon, 4 Gyoza</p></li><li class="item"><div class="row"><span class="name">Tempura Vegetable (4-pc)</span><span class="leader" aria-hidden="true"></span><span class="price">$7.00</span></div></li><li class="item"><div class="row"><span class="name">Tempura Shrimp (3-pc)</span><span class="leader" aria-hidden="true"></span><span class="price">$8.00</span></div></li><li class="item"><div class="row"><span class="name">Tempura Oyster (6-pc)</span><span class="leader" aria-hidden="true"></span><span class="price">$11.00</span></div></li></ul></section>
+<section class="mgroup"><h3>Soup</h3><ul class="items"><li class="item"><div class="row"><span class="name">Egg Drop Soup</span><span class="leader" aria-hidden="true"></span><span class="price">$3.99</span></div></li><li class="item"><div class="row"><span class="name">Hot &amp; Sour Soup</span><span class="leader" aria-hidden="true"></span><span class="price">$3.99</span></div></li><li class="item"><div class="row"><span class="name">Miso Soup</span><span class="leader" aria-hidden="true"></span><span class="price">$3.99</span></div></li><li class="item"><div class="row"><span class="name">Dumpling Soup (Wonton Flavor)</span><span class="leader" aria-hidden="true"></span><span class="price">$3.99</span></div></li><li class="item"><div class="row"><span class="name">House Wonton Soup</span><span class="leader" aria-hidden="true"></span><span class="price">$12.99</span></div></li><li class="item"><div class="row"><span class="name">Seafood Soup</span><span class="leader" aria-hidden="true"></span><span class="price">$13.99</span></div></li></ul></section>
+<section class="mgroup"><h3>Salad</h3><ul class="items"><li class="item"><div class="row"><span class="name">House Green Salad</span><span class="leader" aria-hidden="true"></span><span class="price">$3.49</span></div></li><li class="item"><div class="row"><span class="name">Sunomono</span><span class="leader" aria-hidden="true"></span><span class="price">$6.00</span></div><p class="desc">English Cucumber with Seasoned Japanese Rice Vinegar</p></li><li class="item"><div class="row"><span class="name">Seaweed Salad</span><span class="leader" aria-hidden="true"></span><span class="price">$6.00</span></div></li><li class="item"><div class="row"><span class="name">Spicy Kani Salad</span><span class="leader" aria-hidden="true"></span><span class="price">$9.99</span></div><p class="desc">Crab Sticks, English Cucumber, Avocado, Crunches, Tobiko, Spicy Mayo, Eel Sauce</p></li><li class="item"><div class="row"><span class="name">Minced Chicken in Lettuce Wraps</span><span class="leader" aria-hidden="true"></span><span class="price">$8.99</span></div></li><li class="item"><div class="row"><span class="name">Minced Shrimp in Lettuce Wraps</span><span class="leader" aria-hidden="true"></span><span class="price">$9.99</span></div></li></ul></section>
+<section class="mgroup"><h3>Chicken Tender</h3><ul class="items"><li class="item"><div class="row"><span class="name">General Tso’s Chicken</span><span class="leader" aria-hidden="true"></span><span class="price">$15.99</span></div><p class="desc">Spicy! Served with Rice</p></li><li class="item"><div class="row"><span class="name">Sesame Chicken</span><span class="leader" aria-hidden="true"></span><span class="price">$15.99</span></div><p class="desc">Served with Rice</p></li><li class="item"><div class="row"><span class="name">Orange Chicken</span><span class="leader" aria-hidden="true"></span><span class="price">$15.99</span></div><p class="desc">Served with Rice, Spicy</p></li><li class="item"><div class="row"><span class="name">Japanese Honey Lemon Chicken</span><span class="leader" aria-hidden="true"></span><span class="price">$15.99</span></div><p class="desc">Quick-Fried Tender Chicken with a Tart Citrus Sauce, Served with Rice</p></li></ul></section>
+<section class="mgroup"><h3>Signature Dishes</h3><ul class="items"><li class="item"><div class="row"><span class="name">Dragon with Phoenix</span><span class="leader" aria-hidden="true"></span><span class="price">$18.99</span></div><p class="desc">Sesame Chicken with Shrimp Vegetable</p></li><li class="item"><div class="row"><span class="name">Four Treasures</span><span class="leader" aria-hidden="true"></span><span class="price">$17.99</span></div><p class="desc">Chicken, Steak, Shrimp, Crab-sticks in Imperial Spicy Sauce</p></li><li class="item"><div class="row"><span class="name">Happy Family</span><span class="leader" aria-hidden="true"></span><span class="price">$17.99</span></div><p class="desc">Mixed Vegetable, Chicken, Beef, Shrimp, Crab-sticks Sautéed in Imperial Brown Sauce</p></li><li class="item"><div class="row"><span class="name">Pecan Shrimp</span><span class="leader" aria-hidden="true"></span><span class="price">$17.99</span></div><p class="desc">Lightly battered in a Sweet and Tangy Honey Sauce with Roast Pecan</p></li><li class="item"><div class="row"><span class="name">Salt and Pepper Shrimp</span><span class="leader" aria-hidden="true"></span><span class="price">$17.99</span></div></li><li class="item"><div class="row"><span class="name">Seafood Delight</span><span class="leader" aria-hidden="true"></span><span class="price">$17.99</span></div></li><li class="item"><div class="row"><span class="name">Shrimp with Lobster Sauce</span><span class="leader" aria-hidden="true"></span><span class="price">$17.99</span></div></li><li class="item"><div class="row"><span class="name">Shrimp with Snow Peas</span><span class="leader" aria-hidden="true"></span><span class="price">$17.99</span></div></li><li class="item"><div class="row"><span class="name">Sweet and Sour Shrimp</span><span class="leader" aria-hidden="true"></span><span class="price">$17.99</span></div></li><li class="item"><div class="row"><span class="name">Szechuan Beef &amp; Scallop</span><span class="leader" aria-hidden="true"></span><span class="price">$17.99</span></div></li><li class="item"><div class="row"><span class="name">Volcano Shrimp</span><span class="leader" aria-hidden="true"></span><span class="price">$17.99</span></div><p class="desc">Crispy Shrimp Tossed in Imperial Spicy Sauce</p></li></ul></section>
+<section class="mgroup"><h3>Dinner Selects</h3><p class="note">Chicken, Tofu, Pork or Vegetable at the listed price. Steak +$0.75. Shrimp or Combination +$1.75.</p><ul class="items"><li class="item"><div class="row"><span class="name">Curry with</span><span class="leader" aria-hidden="true"></span><span class="price">$13.99</span></div></li><li class="item"><div class="row"><span class="name">Szechuan (Sichuan)</span><span class="leader" aria-hidden="true"></span><span class="price">$13.99</span></div><p class="desc">Sautéed with Spicy Brown Sauce</p></li><li class="item"><div class="row"><span class="name">Kung Pao</span><span class="leader" aria-hidden="true"></span><span class="price">$13.99</span></div><p class="desc">Sweet Spicy Sauce with Crunchy Peanuts</p></li><li class="item"><div class="row"><span class="name">Mu Shu</span><span class="leader" aria-hidden="true"></span><span class="price">$14.99</span></div><p class="desc">With Pancakes &amp; Hoisin Sauce</p></li><li class="item"><div class="row"><span class="name">Hunan</span><span class="leader" aria-hidden="true"></span><span class="price">$13.99</span></div><p class="desc">Sautéed in Spicy-sweet Chili Sauce</p></li><li class="item"><div class="row"><span class="name">Sweet &amp; Sour Chicken</span><span class="leader" aria-hidden="true"></span><span class="price">$13.99</span></div><p class="desc">Served with Rice</p></li><li class="item"><div class="row"><span class="name">Sweet &amp; Sour Pork</span><span class="leader" aria-hidden="true"></span><span class="price">$13.99</span></div><p class="desc">Served with Rice</p></li><li class="item"><div class="row"><span class="name">Cashew with</span><span class="leader" aria-hidden="true"></span><span class="price">$13.99</span></div></li><li class="item"><div class="row"><span class="name">Broccoli with</span><span class="leader" aria-hidden="true"></span><span class="price">$13.99</span></div></li><li class="item"><div class="row"><span class="name">Mongolian</span><span class="leader" aria-hidden="true"></span><span class="price">$13.99</span></div></li><li class="item"><div class="row"><span class="name">Steamed Vegetable</span><span class="leader" aria-hidden="true"></span><span class="price">$13.99</span></div></li><li class="item"><div class="row"><span class="name">Mushroom with</span><span class="leader" aria-hidden="true"></span><span class="price">$13.99</span></div></li><li class="item"><div class="row"><span class="name">Jalapeño with</span><span class="leader" aria-hidden="true"></span><span class="price">$13.99</span></div></li><li class="item"><div class="row"><span class="name">Green Pepper with</span><span class="leader" aria-hidden="true"></span><span class="price">$13.99</span></div></li><li class="item"><div class="row"><span class="name">Yu Shan (Garlic Sauce)</span><span class="leader" aria-hidden="true"></span><span class="price">$13.99</span></div></li><li class="item"><div class="row"><span class="name">Black Pepper with</span><span class="leader" aria-hidden="true"></span><span class="price">$13.99</span></div></li></ul></section>
+<section class="mgroup"><h3>House Special</h3><ul class="items"><li class="item"><div class="row"><span class="name">China Town Stir Fry</span><span class="leader" aria-hidden="true"></span><span class="price">$16.99</span></div><p class="desc">Best Combination of Chicken, Beef, Shrimp, and Mixed Vegetable, with Imperial Brown Sauce</p></li><li class="item"><div class="row"><span class="name">Kung Pao Delight</span><span class="leader" aria-hidden="true"></span><span class="price">$16.99</span></div><p class="desc">Chicken, Steak, Shrimp, Sautéed in Imperial Spicy Sauce, with Crunchy Peanuts</p></li><li class="item"><div class="row"><span class="name">Orange Beef</span><span class="leader" aria-hidden="true"></span><span class="price">$16.99</span></div><p class="desc">Spicy</p></li><li class="item"><div class="row"><span class="name">Pecan Chicken</span><span class="leader" aria-hidden="true"></span><span class="price">$16.99</span></div><p class="desc">Lightly Battered in a Sweet and Tangy Honey Sauce with Roast Pecan</p></li><li class="item"><div class="row"><span class="name">Sesame Beef</span><span class="leader" aria-hidden="true"></span><span class="price">$16.99</span></div></li><li class="item"><div class="row"><span class="name">Volcano Chicken</span><span class="leader" aria-hidden="true"></span><span class="price">$16.99</span></div><p class="desc">Crispy Chicken Tossed in Imperial Spicy Sauce</p></li></ul></section>
+<section class="mgroup"><h3>Rice Bowl &amp; Noodle</h3><p class="note">Choose a protein for the rice or noodle bowls.</p><ul class="items"><li class="item"><div class="row"><span class="name">Fried Rice</span><span class="leader" aria-hidden="true"></span><span class="price">$11.99</span></div><p class="desc">Tossed in Savory Soy Sauce</p></li><li class="item"><div class="row"><span class="name">Curry Fried Rice</span><span class="leader" aria-hidden="true"></span><span class="price">$12.99</span></div><p class="desc">Tossed with Curry Seasoning</p></li><li class="item"><div class="row"><span class="name">Hibachi Fried Rice</span><span class="leader" aria-hidden="true"></span><span class="price">$14.00</span></div><p class="desc">Tossed with Butter on Hibachi Grill</p></li><li class="item"><div class="row"><span class="name">Seafood Fried Rice</span><span class="leader" aria-hidden="true"></span><span class="price">$14.99</span></div><p class="desc">Price only includes Seafood</p></li><li class="item"><div class="row"><span class="name">Lomein</span><span class="leader" aria-hidden="true"></span><span class="price">$12.49</span></div><p class="desc">Stir-fried noodles in Imperial Brown Sauce</p></li><li class="item"><div class="row"><span class="name">Hibachi Noodle</span><span class="leader" aria-hidden="true"></span><span class="price">$13.49</span></div></li><li class="item"><div class="row"><span class="name">Yakisoba</span><span class="leader" aria-hidden="true"></span><span class="price">$16.00</span></div><p class="desc">Japanese sautéed thin noodles</p></li><li class="item"><div class="row"><span class="name">Pad Thai</span><span class="leader" aria-hidden="true"></span><span class="price">$13.49</span></div><p class="desc">Bold Thai Spices Wok-tossed with Rice Noodles, Eggs, Bean Sprouts, Red Pepper and Crushed Peanuts</p></li></ul></section>
+<section class="mgroup"><h3>Healthy Choices &amp; Kid’s Meal</h3><ul class="items"><li class="item"><div class="row"><span class="name">Healthy Choices</span><span class="leader" aria-hidden="true"></span><span class="price">$13.99</span></div><p class="desc">Served with Rice. Mixed vegetables in brown sauce; tofu and mixed veg stir fried with brown sauce; or steamed mix vegetable with side brown sauce</p></li><li class="item"><div class="row"><span class="name">Kid’s Meal</span><span class="leader" aria-hidden="true"></span><span class="price">$9.99</span></div><p class="desc">Served with an Egg Roll. Sweet &amp; Sour Chicken, Chicken Fried Rice, or Chicken Lomein</p></li></ul></section>
+<section class="mgroup"><h3>Lunch Chinese</h3><p class="note">Lunch is served until 3 p.m. daily (holidays are excluded).</p><ul class="items"><li class="item"><div class="row"><span class="name">L1 Vegetable Delight</span><span class="leader" aria-hidden="true"></span><span class="price">$9.99</span></div></li><li class="item"><div class="row"><span class="name">L2 Kung Pao Chicken</span><span class="leader" aria-hidden="true"></span><span class="price">$9.99</span></div></li><li class="item"><div class="row"><span class="name">L3 Chicken and Broccoli</span><span class="leader" aria-hidden="true"></span><span class="price">$9.99</span></div></li><li class="item"><div class="row"><span class="name">L4 Sweet &amp; Sour Chicken</span><span class="leader" aria-hidden="true"></span><span class="price">$9.99</span></div></li><li class="item"><div class="row"><span class="name">L5 Chicken and Mushroom</span><span class="leader" aria-hidden="true"></span><span class="price">$9.99</span></div></li><li class="item"><div class="row"><span class="name">L6 Cashew Chicken</span><span class="leader" aria-hidden="true"></span><span class="price">$9.99</span></div></li><li class="item"><div class="row"><span class="name">L7 General Tso’s Chicken</span><span class="leader" aria-hidden="true"></span><span class="price">$9.99</span></div></li><li class="item"><div class="row"><span class="name">L8 Sesame Chicken</span><span class="leader" aria-hidden="true"></span><span class="price">$9.99</span></div></li><li class="item"><div class="row"><span class="name">L9 Orange Chicken</span><span class="leader" aria-hidden="true"></span><span class="price">$9.99</span></div></li><li class="item"><div class="row"><span class="name">L10 Beef and Broccoli</span><span class="leader" aria-hidden="true"></span><span class="price">$11.24</span></div></li><li class="item"><div class="row"><span class="name">L11 Mongolian Beef</span><span class="leader" aria-hidden="true"></span><span class="price">$10.24</span></div></li><li class="item"><div class="row"><span class="name">L12 Pepper Steak</span><span class="leader" aria-hidden="true"></span><span class="price">$10.24</span></div></li><li class="item"><div class="row"><span class="name">L13 Kung Pao Delight</span><span class="leader" aria-hidden="true"></span><span class="price">$11.24</span></div></li><li class="item"><div class="row"><span class="name">L14 China Town Stir Fry</span><span class="leader" aria-hidden="true"></span><span class="price">$10.24</span></div></li><li class="item"><div class="row"><span class="name">L15 Shrimp Vegetable</span><span class="leader" aria-hidden="true"></span><span class="price">$10.24</span></div></li><li class="item"><div class="row"><span class="name">L16 Jalapeño Delight</span><span class="leader" aria-hidden="true"></span><span class="price">$11.24</span></div></li></ul></section>
+      </div>
+    </div>
+
+    <div class="menu-part" role="tabpanel" id="panel-sushi" aria-labelledby="tab-sushi">
+      <div class="part-head"><div class="zh" aria-hidden="true">寿司</div><h3 class="part-title">Sushi &amp; Japanese Cuisine</h3></div>
+      <div class="menu-cols">
+<section class="mgroup"><h3>Sushi Dinner</h3><p class="note">All sushi dinner, nigiri and sashimi contain raw fish.</p><ul class="items"><li class="item"><div class="row"><span class="name">Cowboy Burrito</span><span class="leader" aria-hidden="true"></span><span class="price">$12.99</span></div><p class="desc">Soy Paper Wrapped Sushi Rice, Fried Rice, Imitation Crab, Eel, Spicy Tuna, Avocado</p></li><li class="item"><div class="row"><span class="name">Ahi Tower</span><span class="leader" aria-hidden="true"></span><span class="price">$14.99</span></div><p class="desc">Sushi Rice, Imitation Crab, Avocado, Spicy Tuna, Steamed Shrimp, Masago, Tobiko, Eel Sauce, Spicy Mayo</p></li><li class="item"><div class="row"><span class="name">Aggie Special Rolls</span><span class="leader" aria-hidden="true"></span><span class="price">$21.00</span></div><p class="desc">California, Philadelphia and Shrimp Tempura Roll</p></li><li class="item"><div class="row"><span class="name">Makimono Special</span><span class="leader" aria-hidden="true"></span><span class="price">$27.00</span></div><p class="desc">California, Spicy Tuna, Spider and Rock N Roll</p></li><li class="item"><div class="row"><span class="name">Sashimi Platter</span><span class="leader" aria-hidden="true"></span><span class="price">$29.00</span></div><p class="desc">Salmon, Tuna, Red Snapper, Yellow Tail and Sweet Shrimp Sashimi</p></li><li class="item"><div class="row"><span class="name">Love Boat</span><span class="leader" aria-hidden="true"></span><span class="price">$39.00</span></div><p class="desc">A&amp;M Roll, Salmon, Tuna, Red Snapper, Yellow Tail Nigiri &amp; Sashimi, 2 of each</p></li><li class="item"><div class="row"><span class="name">Imperial Flagship</span><span class="leader" aria-hidden="true"></span><span class="price">$65.00</span></div><p class="desc">A&amp;M Roll, Salmon, Tuna, Red Snapper, Yellow Tail, Eel, 2-pc Nigiri &amp; 3-pc Sashimi and 2-pc Sweet Shrimp</p></li></ul></section>
+<section class="mgroup"><h3>Deluxe Roll</h3><p class="note">All contain raw fish.</p><ul class="items"><li class="item"><div class="row"><span class="name">A&amp;M Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$12.98</span></div><p class="desc">Imitation Crab, Avocado inside, and Topped with Spicy Tuna, Crunches, Scallion, Masago, Spicy Mayo, Eel Sauce</p></li><li class="item"><div class="row"><span class="name">Amazing Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$15.98</span></div><p class="desc">Spicy Yellowtail, Jalapeño inside, and Topped with Salmon, Tuna, Avocado and Tobiko</p></li><li class="item"><div class="row"><span class="name">As Good As Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$14.98</span></div><p class="desc">Salmon, Cream Cheese, Avocado inside, and Topped with Imitation Crab, Spicy Tuna, Eel Sauce, Honey Mayo</p></li><li class="item"><div class="row"><span class="name">Cherry Blossom Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$13.98</span></div><p class="desc">Fresh Salmon, Cream Cheese, Avocado inside, and Topped with Tuna</p></li><li class="item"><div class="row"><span class="name">College Station Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$12.98</span></div><p class="desc">Imitation Crab, Avocado inside, Topped with Fresh Salmon</p></li><li class="item"><div class="row"><span class="name">El Diablo Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$13.98</span></div><p class="desc">Imitation Crab, Tempura Shrimp inside, and Topped with Spicy Tuna, Crunches, Tobiko, Spicy Mayo, Eel Sauce</p></li><li class="item"><div class="row"><span class="name">Five Dragon</span><span class="leader" aria-hidden="true"></span><span class="price">$14.98</span></div><p class="desc">Tempura Crab Meat, Avocado inside, and topped with Spicy Tuna, Crunches, Tobiko, Scallions, Spicy Mayo, Eel Sauce</p></li><li class="item"><div class="row"><span class="name">Imperial Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$14.00</span></div><p class="desc">Crab, Spicy Tuna, Soft Shell Crab, Avocado inside, and Topped with Crunches, Tobiko, Eel Sauce, Spicy Mayo, Wasabi Mayo</p></li><li class="item"><div class="row"><span class="name">Imperial Supreme</span><span class="leader" aria-hidden="true"></span><span class="price">$17.00</span></div><p class="desc">Imitation Crab, Spicy Tuna, Cucumber, and Tempura Soft Shell Crab inside, and Topped with Eel, Avocado, Crunches, Masago, Eel Sauce, Spicy Mayo</p></li><li class="item"><div class="row"><span class="name">Mountain Fuji Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$14.00</span></div><p class="desc">Soy Paper, Salmon, Tempura Shrimp inside, and Topped with Imitation Crab, Eel Sauce</p></li><li class="item"><div class="row"><span class="name">Pink Lady</span><span class="leader" aria-hidden="true"></span><span class="price">$14.00</span></div><p class="desc">Tempura Shrimp, Spicy Tuna, Crab Meat, Avocado Wrapped in Soy Paper in a Heart Shape</p></li><li class="item"><div class="row"><span class="name">Rainbow Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$13.00</span></div><p class="desc">Imitation Crab, Avocado inside, and Topped with Salmon, Tuna, Red Snapper, Steamed Shrimp and Avocado</p></li><li class="item"><div class="row"><span class="name">Spicy Dragon Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$14.00</span></div><p class="desc">Imitation Crab, Spicy Tuna and Tempura Shrimp inside, and Topped with Eel, Avocado, Crunches, Tobiko, Eel Sauce, Spicy Mayo</p></li><li class="item"><div class="row"><span class="name">Spicy Salmon Mania Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$14.00</span></div><p class="desc">Tempura Fried Spicy Salmon, Imitation Crab inside, and Topped with Salmon, Ponzu Sauce, Spicy Mayo</p></li><li class="item"><div class="row"><span class="name">Tiger Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$14.00</span></div><p class="desc">Salmon, Tuna, Avocado inside, and Topped with Salmon, Tuna, Eel, Crunches, Masago, Eel Sauce</p></li><li class="item"><div class="row"><span class="name">Triple Decker Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$15.00</span></div><p class="desc">Salmon, Cream Cheese, Avocado inside, and topped with Avocado, Eel, Steamed Shrimp, then with Eel Sauce, Wasabi Mayo</p></li><li class="item"><div class="row"><span class="name">Yummy Yummy Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$16.98</span></div><p class="desc">A&amp;M Roll with Tempura Fried Spicy Crawfish, then put on Tobiko, Scallion, Eel Sauce and Spicy Mayo</p></li></ul></section>
+<section class="mgroup"><h3>Fully Cooked Roll</h3><p class="note">Deep fried rolls may not be fully cooked.</p><ul class="items"><li class="item"><div class="row"><span class="name">Aggie Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$13.00</span></div><p class="desc">Spicy Crawfish, Avocado inside, and Topped with Imitation Crab, Eel Sauce, Spicy Mayo, Sriracha</p></li><li class="item"><div class="row"><span class="name">Alligator Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$15.00</span></div><p class="desc">Tempura Shrimp, Imitation Crab inside, and Topped with Eel, Crab Stick, Avocado, Tobiko, Eel Sauce</p></li><li class="item"><div class="row"><span class="name">B-52 Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$13.00</span></div><p class="desc">Yellowtail, Avocado, Tobiko Tempura Fried &amp; Sliced, and Put on Eel Sauce, Spicy Mayo (with raw fish)</p></li><li class="item"><div class="row"><span class="name">Bryan Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$12.98</span></div><p class="desc">Imitation Crab, Tempura Shrimp inside, Topped with Eel, Avocado, Masago, Eel Sauce</p></li><li class="item"><div class="row"><span class="name">Caterpillar Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$12.98</span></div><p class="desc">Imitation Crab, Eel inside, Topped with Sliced Avocado, Masago, Eel Sauce</p></li><li class="item"><div class="row"><span class="name">Creamy Crab Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$14.00</span></div><p class="desc">Tempura Crab Meat, Cream Cheese, and Topped with Crab Meat, Honey Mayo</p></li><li class="item"><div class="row"><span class="name">Dragon Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$12.98</span></div><p class="desc">Imitation Crab, Avocado inside, Topped with BBQ Fresh Water Eel, Eel Sauce, Tobiko</p></li><li class="item"><div class="row"><span class="name">Dynamite Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$12.98</span></div><p class="desc">Salmon, Cream Cheese, Jalapeño Wrapped, Tempura Fried, then Slice it, and Put on Scallion, Tobiko, Eel Sauce, Wasabi Mayo (contain raw fish)</p></li><li class="item"><div class="row"><span class="name">Fire Crack Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$12.98</span></div><p class="desc">Seaweed Wrapped Rice &amp; Spicy Tuna, Jalapeño, then Tempura Fried, and slice it, and put on Scallion, Masago, Eel Sauce, Spicy Mayo (with raw fish)</p></li><li class="item"><div class="row"><span class="name">Hellboy Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$15.98</span></div><p class="desc">Imitation Crab, Spicy Tuna, Tempura Shrimp, and Topped with Spicy Crawfish and Spicy Mayo to Toast, then put Scallion, Tobiko, Eel Sauce, Spicy Mayo</p></li><li class="item"><div class="row"><span class="name">Honey Tango Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$12.98</span></div><p class="desc">Tempura Shrimp, Honey Roasted Pecan inside, Topped with Sliced Avocado and Honey Roasted Pecan, Honey Mayo</p></li><li class="item"><div class="row"><span class="name">Hurricane Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$12.98</span></div><p class="desc">Spicy Crawfish, Cream Cheese Wrapped, Tempura Fried, then Slice It, and Put on Scallion, Tobiko, Eel Sauce, Spicy Mayo, Sriracha</p></li><li class="item"><div class="row"><span class="name">Red Devil Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$12.98</span></div><p class="desc">Imitation Crab, Tempura Shrimp inside, Topped with Crab Sticks, Spicy Mayo, and Eel Sauce</p></li><li class="item"><div class="row"><span class="name">Shaggy Dog Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$13.98</span></div><p class="desc">Soy Paper, Imitation Crab, Tempura Shrimp, Cream Cheese inside, and Topped with Crab Stick, Eel Sauce, Spicy Mayo</p></li><li class="item"><div class="row"><span class="name">Tiger Eye Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$13.98</span></div><p class="desc">Tuna, Salmon, Avocado Wrapped, Tempura Fried, then Slice it, and Put on Eel Sauce, Spicy Mayo, Tobiko (with raw fish)</p></li><li class="item"><div class="row"><span class="name">Volcano Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$16.98</span></div><p class="desc">Fire Crack with Tempura Fried Spicy Crawfish, then put on Tobiko, Scallion, Eel Sauce and Spicy Mayo</p></li></ul></section>
+<section class="mgroup"><h3>Sashimi &amp; Nigiri</h3><p class="note">Sashimi (3 pcs) &amp; Nigiri (2 pcs).</p><ul class="items"><li class="item"><div class="row"><span class="name">Sashimi · Sake · Salmon</span><span class="leader" aria-hidden="true"></span><span class="price">$8.00</span></div></li><li class="item"><div class="row"><span class="name">Sashimi · Hotate · Scallop</span><span class="leader" aria-hidden="true"></span><span class="price">$10.49</span></div></li><li class="item"><div class="row"><span class="name">Sashimi · Maguro · Tuna</span><span class="leader" aria-hidden="true"></span><span class="price">$9.99</span></div></li><li class="item"><div class="row"><span class="name">Sashimi · Hamachi · Yellow Tail</span><span class="leader" aria-hidden="true"></span><span class="price">$10.00</span></div></li><li class="item"><div class="row"><span class="name">Sashimi · Escolar · Super White Tuna</span><span class="leader" aria-hidden="true"></span><span class="price">$10.49</span></div></li><li class="item"><div class="row"><span class="name">Sashimi · Ebi · Steamed Shrimp</span><span class="leader" aria-hidden="true"></span><span class="price">$7.49</span></div></li><li class="item"><div class="row"><span class="name">Sashimi · Amaebi · Sweet Shrimp (2 pcs)</span><span class="leader" aria-hidden="true"></span><span class="price">$18.00</span></div></li><li class="item"><div class="row"><span class="name">Sashimi · Tai · Red Snapper</span><span class="leader" aria-hidden="true"></span><span class="price">$7.00</span></div></li><li class="item"><div class="row"><span class="name">Sashimi · Tobiko · Flying Fish Egg</span><span class="leader" aria-hidden="true"></span><span class="price">$7.49</span></div></li><li class="item"><div class="row"><span class="name">Sashimi · Unagi · Eel</span><span class="leader" aria-hidden="true"></span><span class="price">$10.00</span></div></li><li class="item"><div class="row"><span class="name">Nigiri · Sake · Salmon</span><span class="leader" aria-hidden="true"></span><span class="price">$2.49</span></div></li><li class="item"><div class="row"><span class="name">Nigiri · Hotate · Scallop</span><span class="leader" aria-hidden="true"></span><span class="price">$3.49</span></div></li><li class="item"><div class="row"><span class="name">Nigiri · Maguro · Tuna</span><span class="leader" aria-hidden="true"></span><span class="price">$3.49</span></div></li><li class="item"><div class="row"><span class="name">Nigiri · Hamachi · Yellow Tail</span><span class="leader" aria-hidden="true"></span><span class="price">$3.49</span></div></li><li class="item"><div class="row"><span class="name">Nigiri · Escolar · Super White Tuna</span><span class="leader" aria-hidden="true"></span><span class="price">$3.49</span></div></li><li class="item"><div class="row"><span class="name">Nigiri · Ebi · Steamed Shrimp</span><span class="leader" aria-hidden="true"></span><span class="price">$2.49</span></div></li><li class="item"><div class="row"><span class="name">Nigiri · Tai · Red Snapper</span><span class="leader" aria-hidden="true"></span><span class="price">$2.49</span></div></li><li class="item"><div class="row"><span class="name">Nigiri · Tobiko · Flying Fish Egg</span><span class="leader" aria-hidden="true"></span><span class="price">$2.49</span></div></li><li class="item"><div class="row"><span class="name">Nigiri · Unagi · Eel</span><span class="leader" aria-hidden="true"></span><span class="price">$3.49</span></div></li><li class="item"><div class="row"><span class="name">Nigiri · Sweet Shrimp</span><span class="leader" aria-hidden="true"></span><span class="price">$6.49</span></div></li></ul></section>
+<section class="mgroup"><h3>Sushi Bar Appetizers</h3><ul class="items"><li class="item"><div class="row"><span class="name">Tuna Tataki</span><span class="leader" aria-hidden="true"></span><span class="price">$8.99</span></div><p class="desc">Seared Tuna in Ponzu Sauce (contains raw fish)</p></li><li class="item"><div class="row"><span class="name">Tuna Tini</span><span class="leader" aria-hidden="true"></span><span class="price">$10.99</span></div><p class="desc">Diced Tuna, Avocado, Cucumber with Scallion, Tobiko in Spicy Ponzu Sauce (contains raw fish)</p></li><li class="item"><div class="row"><span class="name">Spicy Tuna Nachos</span><span class="leader" aria-hidden="true"></span><span class="price">$8.00</span></div><p class="desc">Crispy Tortilla Topped with Spicy Tuna, Sliced Avocado, Crunches, Scallion, Eel Sauce, Spicy Mayo (contains raw fish)</p></li><li class="item"><div class="row"><span class="name">Sushi Sampler</span><span class="leader" aria-hidden="true"></span><span class="price">$12.00</span></div><p class="desc">5-pc Chef’s Choice Nigiri (contains raw fish)</p></li><li class="item"><div class="row"><span class="name">Sashimi Sampler</span><span class="leader" aria-hidden="true"></span><span class="price">$14.00</span></div><p class="desc">6-pc Chef’s Choice Sashimi (contains raw fish)</p></li></ul></section>
+<section class="mgroup"><h3>Cut Rolls</h3><p class="note">Cut rolls, 5–8 pcs.</p><ul class="items"><li class="item"><div class="row"><span class="name">California</span><span class="leader" aria-hidden="true"></span><span class="price">$7.00</span></div><p class="desc">Imitation crab, avocado</p></li><li class="item"><div class="row"><span class="name">Philadelphia</span><span class="leader" aria-hidden="true"></span><span class="price">$8.00</span></div><p class="desc">Salmon, cheese and avocado</p></li><li class="item"><div class="row"><span class="name">Spicy Tuna</span><span class="leader" aria-hidden="true"></span><span class="price">$8.00</span></div><p class="desc">Spicy tuna, cucumber</p></li><li class="item"><div class="row"><span class="name">Spicy Salmon</span><span class="leader" aria-hidden="true"></span><span class="price">$8.00</span></div><p class="desc">Salmon, cucumber top with spicy mayo and sriracha sauce</p></li><li class="item"><div class="row"><span class="name">New York</span><span class="leader" aria-hidden="true"></span><span class="price">$8.00</span></div><p class="desc">Steamed shrimp, avocado</p></li><li class="item"><div class="row"><span class="name">Alaska</span><span class="leader" aria-hidden="true"></span><span class="price">$8.00</span></div><p class="desc">Salmon, avocado, imitation crab</p></li><li class="item"><div class="row"><span class="name">Eel</span><span class="leader" aria-hidden="true"></span><span class="price">$8.00</span></div><p class="desc">Eel, cucumber</p></li><li class="item"><div class="row"><span class="name">Salmon</span><span class="leader" aria-hidden="true"></span><span class="price">$7.00</span></div></li><li class="item"><div class="row"><span class="name">Tuna</span><span class="leader" aria-hidden="true"></span><span class="price">$7.00</span></div></li><li class="item"><div class="row"><span class="name">Shrimp Tempura</span><span class="leader" aria-hidden="true"></span><span class="price">$9.00</span></div><p class="desc">Fried crispy shrimp, avocado and imitation crab top with eel sauce and masago</p></li><li class="item"><div class="row"><span class="name">Chicken Crunchy</span><span class="leader" aria-hidden="true"></span><span class="price">$8.00</span></div><p class="desc">Grilled chicken, avocado with eel sauce on top</p></li><li class="item"><div class="row"><span class="name">Yellow Tail with Scallion</span><span class="leader" aria-hidden="true"></span><span class="price">$8.00</span></div></li><li class="item"><div class="row"><span class="name">Rock N Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$9.00</span></div><p class="desc">Eel, avocado, imitation crab with eel sauce and masago on top</p></li><li class="item"><div class="row"><span class="name">Cucumber Avocado</span><span class="leader" aria-hidden="true"></span><span class="price">$6.00</span></div></li><li class="item"><div class="row"><span class="name">Avocado</span><span class="leader" aria-hidden="true"></span><span class="price">$6.00</span></div></li><li class="item"><div class="row"><span class="name">Cucumber</span><span class="leader" aria-hidden="true"></span><span class="price">$6.00</span></div></li><li class="item"><div class="row"><span class="name">Spider</span><span class="leader" aria-hidden="true"></span><span class="price">$10.00</span></div><p class="desc">Deep fried soft shell crab, avocado, imitation crab with eel sauce and masago on top</p></li></ul></section>
+<section class="mgroup"><h3>Hand Rolls</h3><p class="note">Hand rolls, cone shape, 1 pc.</p><ul class="items"><li class="item"><div class="row"><span class="name">California</span><span class="leader" aria-hidden="true"></span><span class="price">$6.00</span></div></li><li class="item"><div class="row"><span class="name">Philadelphia</span><span class="leader" aria-hidden="true"></span><span class="price">$7.00</span></div></li><li class="item"><div class="row"><span class="name">Spicy Tuna</span><span class="leader" aria-hidden="true"></span><span class="price">$7.00</span></div></li><li class="item"><div class="row"><span class="name">Spicy Salmon</span><span class="leader" aria-hidden="true"></span><span class="price">$7.00</span></div></li><li class="item"><div class="row"><span class="name">New York</span><span class="leader" aria-hidden="true"></span><span class="price">$7.00</span></div></li><li class="item"><div class="row"><span class="name">Alaska</span><span class="leader" aria-hidden="true"></span><span class="price">$7.00</span></div></li><li class="item"><div class="row"><span class="name">Eel</span><span class="leader" aria-hidden="true"></span><span class="price">$7.00</span></div></li><li class="item"><div class="row"><span class="name">Salmon</span><span class="leader" aria-hidden="true"></span><span class="price">$7.00</span></div></li><li class="item"><div class="row"><span class="name">Tuna</span><span class="leader" aria-hidden="true"></span><span class="price">$7.00</span></div></li><li class="item"><div class="row"><span class="name">Shrimp Tempura</span><span class="leader" aria-hidden="true"></span><span class="price">$8.00</span></div></li><li class="item"><div class="row"><span class="name">Chicken Crunchy</span><span class="leader" aria-hidden="true"></span><span class="price">$7.00</span></div></li><li class="item"><div class="row"><span class="name">Yellow Tail with Scallion</span><span class="leader" aria-hidden="true"></span><span class="price">$7.00</span></div></li><li class="item"><div class="row"><span class="name">Rock N Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$8.00</span></div></li><li class="item"><div class="row"><span class="name">Cucumber Avocado</span><span class="leader" aria-hidden="true"></span><span class="price">$6.00</span></div></li><li class="item"><div class="row"><span class="name">Avocado</span><span class="leader" aria-hidden="true"></span><span class="price">$6.00</span></div></li><li class="item"><div class="row"><span class="name">Cucumber</span><span class="leader" aria-hidden="true"></span><span class="price">$6.00</span></div></li><li class="item"><div class="row"><span class="name">Spider</span><span class="leader" aria-hidden="true"></span><span class="price">$9.00</span></div></li></ul></section>
+<section class="mgroup"><h3>Teriyaki Platters</h3><ul class="items"><li class="item"><div class="row"><span class="name">Tofu</span><span class="leader" aria-hidden="true"></span><span class="price">$17.00</span></div><p class="desc">Served on an Iron Skillet, with Teriyaki Sauce, Miso Soup, House Salad, and Rice</p></li><li class="item"><div class="row"><span class="name">Bay Scallops (12-pc)</span><span class="leader" aria-hidden="true"></span><span class="price">$22.00</span></div></li><li class="item"><div class="row"><span class="name">Gulf Shrimp (12-pc)</span><span class="leader" aria-hidden="true"></span><span class="price">$19.00</span></div></li><li class="item"><div class="row"><span class="name">Chicken Breast (8oz)</span><span class="leader" aria-hidden="true"></span><span class="price">$17.00</span></div></li><li class="item"><div class="row"><span class="name">New York Strip (8oz)</span><span class="leader" aria-hidden="true"></span><span class="price">$19.00</span></div></li><li class="item"><div class="row"><span class="name">Salmon</span><span class="leader" aria-hidden="true"></span><span class="price">$19.00</span></div></li></ul></section>
+<section class="mgroup"><h3>Hibachi Platters</h3><p class="note">Hibachi tofu is served with miso soup, house salad, hibachi grilled vegetables and rice; ginger dressing and yummy yummy sauce on the side.</p><ul class="items"><li class="item"><div class="row"><span class="name">Tofu</span><span class="leader" aria-hidden="true"></span><span class="price">$17.00</span></div></li><li class="item"><div class="row"><span class="name">Gulf Shrimp (12-pc)</span><span class="leader" aria-hidden="true"></span><span class="price">$19.00</span></div></li><li class="item"><div class="row"><span class="name">Bay Scallops (12-pc)</span><span class="leader" aria-hidden="true"></span><span class="price">$22.00</span></div></li><li class="item"><div class="row"><span class="name">Chicken Breast (8oz)</span><span class="leader" aria-hidden="true"></span><span class="price">$17.00</span></div></li><li class="item"><div class="row"><span class="name">New York Strip (8oz)</span><span class="leader" aria-hidden="true"></span><span class="price">$19.00</span></div></li><li class="item"><div class="row"><span class="name">Salmon</span><span class="leader" aria-hidden="true"></span><span class="price">$19.00</span></div></li><li class="item"><div class="row"><span class="name">Meat Lover</span><span class="leader" aria-hidden="true"></span><span class="price">$29.00</span></div><p class="desc">5oz Chicken, 5oz New York Strip, 6-pc Shrimp</p></li></ul></section>
+<section class="mgroup"><h3>Tempura Platters</h3><ul class="items"><li class="item"><div class="row"><span class="name">Shrimp (4-pc) &amp; Vegetable (5-pc)</span><span class="leader" aria-hidden="true"></span><span class="price">$19.00</span></div></li><li class="item"><div class="row"><span class="name">Vegetable (8-pc)</span><span class="leader" aria-hidden="true"></span><span class="price">$16.00</span></div></li><li class="item"><div class="row"><span class="name">Shrimp (6-pc)</span><span class="leader" aria-hidden="true"></span><span class="price">$18.00</span></div></li></ul></section>
+<section class="mgroup"><h3>Bento Box</h3><p class="note">Served with miso soup, house salad, rice, 2-pc shrimp rolls, 4-pc California roll and 2-pc gyoza.</p><ul class="items"><li class="item"><div class="row"><span class="name">Chicken Katsu</span><span class="leader" aria-hidden="true"></span><span class="price">$17.00</span></div></li><li class="item"><div class="row"><span class="name">Chicken Teriyaki</span><span class="leader" aria-hidden="true"></span><span class="price">$17.00</span></div></li><li class="item"><div class="row"><span class="name">Nigiri &amp; Sashimi</span><span class="leader" aria-hidden="true"></span><span class="price">$20.00</span></div></li><li class="item"><div class="row"><span class="name">Shrimp Teriyaki</span><span class="leader" aria-hidden="true"></span><span class="price">$19.00</span></div></li><li class="item"><div class="row"><span class="name">Steak Teriyaki</span><span class="leader" aria-hidden="true"></span><span class="price">$19.00</span></div></li></ul></section>
+<section class="mgroup"><h3>Lunch Sushi &amp; Japanese</h3><p class="note">Lunch is served until 3 p.m. daily (holidays are excluded).</p><ul class="items"><li class="item"><div class="row"><span class="name">LS1 California Roll + Shrimp Tempura Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$11.98</span></div></li><li class="item"><div class="row"><span class="name">LS2 California Roll + Philadelphia Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$11.98</span></div></li><li class="item"><div class="row"><span class="name">LS3 California Roll + Spicy Tuna Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$11.98</span></div></li><li class="item"><div class="row"><span class="name">LS4 California Roll + Spicy Salmon Roll</span><span class="leader" aria-hidden="true"></span><span class="price">$11.98</span></div></li><li class="item"><div class="row"><span class="name">LSN Nigiri Combo</span><span class="leader" aria-hidden="true"></span><span class="price">$14.00</span></div><p class="desc">5-pc chef’s choice sushi with California Roll</p></li><li class="item"><div class="row"><span class="name">LSS Sushi &amp; Sashimi Combo</span><span class="leader" aria-hidden="true"></span><span class="price">$18.00</span></div><p class="desc">5-pc Sushi and 6-pc Sashimi with California Roll</p></li><li class="item"><div class="row"><span class="name">LH1 Chicken Breast</span><span class="leader" aria-hidden="true"></span><span class="price">$14.00</span></div><p class="desc">Served with House Salad, Miso Soup, Hibachi Grilled Vegetable</p></li><li class="item"><div class="row"><span class="name">LH2 New York Strip</span><span class="leader" aria-hidden="true"></span><span class="price">$14.00</span></div><p class="desc">Served with House Salad, Miso Soup, Hibachi Grilled Vegetable</p></li><li class="item"><div class="row"><span class="name">LH3 Gulf Shrimp</span><span class="leader" aria-hidden="true"></span><span class="price">$14.00</span></div><p class="desc">Served with House Salad, Miso Soup, Hibachi Grilled Vegetable</p></li><li class="item"><div class="row"><span class="name">LB1 Chicken Teriyaki</span><span class="leader" aria-hidden="true"></span><span class="price">$14.00</span></div><p class="desc">Served with House Salad, Miso Soup, 4-pc California Roll, 2-pc Crab Rangoon</p></li><li class="item"><div class="row"><span class="name">LB2 Steak Teriyaki</span><span class="leader" aria-hidden="true"></span><span class="price">$14.00</span></div><p class="desc">Served with House Salad, Miso Soup, 4-pc California Roll, 2-pc Crab Rangoon</p></li><li class="item"><div class="row"><span class="name">LB3 Shrimp Teriyaki</span><span class="leader" aria-hidden="true"></span><span class="price">$14.00</span></div><p class="desc">Served with House Salad, Miso Soup, 4-pc California Roll, 2-pc Crab Rangoon</p></li><li class="item"><div class="row"><span class="name">LB5 Chicken Katsu</span><span class="leader" aria-hidden="true"></span><span class="price">$14.00</span></div><p class="desc">Served with House Salad, Miso Soup, 4-pc California Roll, 2-pc Crab Rangoon</p></li></ul></section>
+      </div>
+    </div>
+    <p class="menu-foot">Some rolls contain raw fish, as noted on our menu. Menu source: <a href="https://imp.imperialbcs.com/">imp.imperialbcs.com</a>.</p>
+  </div>
+</section>
+
+<section class="section drinks" id="drinks" aria-labelledby="drinks-title">
+  <div class="wrap">
+    <div class="center">
+      <p class="kicker">Drinks &amp; Dessert</p>
+      <h2 id="drinks-title">Tea, Sake <em>&amp;</em> Sweets</h2>
+      <div class="orn" aria-hidden="true"><span></span><i></i><span></span></div>
+    </div>
+    <div class="drink-grid">
+      <div class="drink-card">
+        <h3>Bubble Tea</h3>
+        <p class="sub">Asian Favorite Smoothie with Rainbow Jelly</p>
+        <ul>
+          <li><span>Original</span><span>$5.99</span></li>
+          <li><span>Honeydew</span><span>$5.99</span></li>
+          <li><span>Mango</span><span>$5.99</span></li>
+          <li><span>Passion Fruit</span><span>$5.99</span></li>
+          <li><span>Strawberry</span><span>$5.99</span></li>
+          <li><span>Taro</span><span>$5.99</span></li>
+          <li><span>Thai Tea</span><span>$4.99</span></li>
+        </ul>
+      </div>
+      <div class="drink-card">
+        <h3>Tea &amp; Drinks</h3>
+        <p class="sub">Soft drinks, tea and sangria</p>
+        <ul>
+          <li><span>Beverage (Soft Drinks)</span><span>$3.99</span></li>
+          <li><span>Hot Tea</span><span>$2.99</span></li>
+          <li><span>Sweet Tea</span><span>$3.99</span></li>
+          <li><span>Unsweetened Tea</span><span>$3.99</span></li>
+          <li><span>Red Plum Sangria</span><span>$8.99</span></li>
+          <li><span>White Peach Sangria</span><span>$8.99</span></li>
+        </ul>
+      </div>
+      <div class="drink-card">
+        <h3>Dessert</h3>
+        <p class="sub">Mochi ice cream and cheese cake</p>
+        <ul>
+          <li><span>Mochi Ice Cream · Vanilla</span><span>$6.00</span></li>
+          <li><span>Mochi Ice Cream · Green Tea</span><span>$6.00</span></li>
+          <li><span>Mochi Ice Cream · Strawberry</span><span>$6.00</span></li>
+          <li><span>Cheese Cake</span><span>$8.00</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="bar-note">Beer, sake and wine are listed on our printed drinks menu, <a href="assets/beer-sake-wine-menu.jpg">Beer, Sake and Wine</a>. That menu image was uploaded in 2018, so prices should be confirmed.</p>
+  </div>
+</section>
+
+<section class="section" id="visit" aria-labelledby="visit-title">
+  <div class="wrap">
+    <div class="center">
+      <p class="kicker">Visit</p>
+      <h2 id="visit-title">Hours &amp; <em>Location</em></h2>
+      <div class="orn" aria-hidden="true"><span></span><i></i><span></span></div>
+    </div>
+    <div class="visit-grid">
+      <div class="visit-card">
+        <h3>Hours</h3>
+        <table class="hours">
+          <caption class="skip">Opening hours</caption>
+          <tbody>
+            <tr data-day="1"><th scope="row">Monday</th><td>11:00 AM – 9:30 PM</td></tr>
+            <tr data-day="2"><th scope="row">Tuesday</th><td>11:00 AM – 9:30 PM</td></tr>
+            <tr data-day="3"><th scope="row">Wednesday</th><td>11:00 AM – 9:30 PM</td></tr>
+            <tr data-day="4"><th scope="row">Thursday</th><td>11:00 AM – 9:30 PM</td></tr>
+            <tr data-day="5"><th scope="row">Friday</th><td>11:00 AM – 10:00 PM</td></tr>
+            <tr data-day="6"><th scope="row">Saturday</th><td>11:00 AM – 10:00 PM</td></tr>
+            <tr data-day="0"><th scope="row">Sunday</th><td>11:00 AM – 9:30 PM</td></tr>
+          </tbody>
+        </table>
+        <p class="hours-note">Lunch are served until 3 pm daily.</p>
+        <p class="hours-note"><strong>PLACEHOLDER:</strong> Holiday hours have not been published. Confirm with the owner. Street address is from public listings; it is not printed on the current homepage.</p>
+      </div>
+      <div>
+        <div class="visit-card">
+          <h3>Imperial Chinese &amp; Sushi</h3>
+          <p class="addr">980 N Earl Rudder Fwy<br>Bryan, TX 77802</p>
+          <p class="phone"><a href="tel:+19797318899">(979) 731-8899</a></p>
+          <div class="visit-actions">
+            <a class="btn btn-primary" href="tel:+19797318899">Call to Order</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Imperial+Chinese+%26+Sushi%2C+980+N+Earl+Rudder+Fwy%2C+Bryan%2C+TX+77802">Get Directions</a>
+          </div>
+        </div>
+        <figure class="map" style="margin-top:16px">
+          <iframe class="mapframe" title="Map of Imperial Chinese &amp; Sushi at 980 N Earl Rudder Fwy, Bryan, TX" src="https://www.google.com/maps?q=980+N+Earl+Rudder+Fwy,+Bryan,+TX+77802&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <figcaption>980 N Earl Rudder Fwy, Bryan, TX 77802</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="pickup">Curbside pickup is available at the side door. We are not delivering by ourselves anymore; third party platforms is under updating.</p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <p class="name">Imperial</p>
+  <p>Chinese &amp; Sushi · Bryan, Texas</p>
+  <p><a href="tel:+19797318899">(979) 731-8899</a> · 980 N Earl Rudder Fwy, Bryan, TX 77802</p>
+  <div class="social">
+    <a href="https://www.facebook.com/imperialbcs">Facebook</a>
+    <a href="https://www.instagram.com/imperialbcs/">Instagram</a>
+    <a href="https://www.yelp.com/biz/imperial-chinese-and-sushi-bryan-2">Yelp</a>
+  </div>
+  <p class="fine">Mockup — content pending owner review. Photos are from the restaurant’s own sites; reuse needs the owner’s OK.</p>
+</footer>
+
+<div class="callbar" aria-label="Quick actions">
+  <a class="c1" href="tel:+19797318899">Call (979) 731-8899</a>
+  <a class="c2" href="#menu">Menu</a>
+</div>
+
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) { t.classList.remove('is-active'); t.setAttribute('aria-selected', 'false'); });
+      tab.classList.add('is-active'); tab.setAttribute('aria-selected', 'true');
+    });
+  });
+  var day = new Date().getDay();
+  var row = document.querySelector('.hours tr[data-day="' + day + '"]');
+  if (row) row.classList.add('today');
+})();
+<\/script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Imperial Chinese & Sushi",
+  "servesCuisine": ["Chinese", "Sushi", "Japanese"],
+  "telephone": "+1-979-731-8899",
+  "email": "imperialbcs@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "980 N Earl Rudder Fwy",
+    "addressLocality": "Bryan",
+    "addressRegion": "TX",
+    "postalCode": "77802",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday","Monday","Tuesday","Wednesday","Thursday"], "opens": "11:00", "closes": "21:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "11:00", "closes": "22:00" }
+  ],
+  "menu": "https://imp.imperialbcs.com/",
+  "sameAs": [
+    "https://www.facebook.com/imperialbcs",
+    "https://www.instagram.com/imperialbcs/",
+    "https://www.yelp.com/biz/imperial-chinese-and-sushi-bryan-2"
+  ]
+}
+<\/script>
+</body>
+</html>
