@@ -45,3 +45,8 @@ Mockup for Boston Scott / Brazos Web Co. Not published. Content collected Decemb
 
 - Food photos and the beer/sake/wine menu image from the restaurant’s sites. No stock photos. The mockup’s static map is replaced by a live Google Maps embed.
 - Fonts: Cormorant Garamond and Noto Sans, self-hosted.
+
+## Logo and brand colors
+
+- **Logo found:** Yes. Facebook profile logo (white brush “Imperial” with 帝國 and flame icon on maroon) saved as `assets/logo.png`. Source: https://www.facebook.com/imperialbcs. The current website (https://imperialbcs.com/) uses a text navbar brand and `favicon-1.ico` only — no separate site logo file.
+- **Brand colors used:** Maroon `#500000` / `#6B1010` from the Facebook logo, with existing gold and ivory accents retained. Logo appears in the header and footer.
